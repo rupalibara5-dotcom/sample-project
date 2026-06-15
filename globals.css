@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 28% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 28% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 28% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 258 89% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 28% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 28% 12%;
+    --muted-foreground: 240 10% 70%;
+    --accent: 293 83% 61%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 28% 15%;
+    --input: 240 28% 15%;
+    --ring: 258 89% 60%;
+    --chart-1: 258 89% 60%;
+    --chart-2: 293 83% 61%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+    --sidebar-background: 240 28% 5%;
+    --sidebar-foreground: 240 10% 80%;
+    --sidebar-primary: 258 89% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 28% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 28% 12%;
+    --sidebar-ring: 258 89% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Custom Scrollbar for a more immersive feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/50;
+}
+
+/* Pulse animation for AI input */
+@keyframes softPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-ai-input {
+  animation: softPulse 2s infinite ease-in-out;
+}
